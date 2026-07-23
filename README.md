@@ -1,412 +1,452 @@
 # 🏢 Facility Operations Platform (FOP)
 
-> Centralized internal service request management for small and medium-sized enterprises.
+> A centralized platform for managing internal facility service requests — built for small and medium-sized organizations.
+
 
 ---
 
 ## 📖 Overview
 
-**Facility Operations Platform (FOP)** is a centralized, web-based system designed to replace the fragmented, informal way small and medium-sized enterprises (SMEs) currently handle internal service requests — WhatsApp messages, scattered emails, verbal phone calls, and shared Excel sheets.
+**Facility Operations Platform (FOP)** replaces the fragmented, informal way organizations currently manage internal facility service requests — WhatsApp messages, phone calls, emails, and direct conversations — with a single, centralized, and traceable system.
 
 ### The Problem
 
-In most SMEs, requests for internal operational support (IT, Maintenance, Cleaning, Electrical, Security, Furniture) are routed informally, which means:
+When a facility issue occurs — a malfunctioning printer, a broken air conditioner, damaged furniture, an IT request — employees typically report it informally. Because these requests aren't managed through a centralized platform, organizations consistently face:
 
-- Requests get lost or forgotten in chat threads.
-- There is no visibility into who is handling what, or its current status.
-- Supervisors assign work manually with no record of workload distribution.
-- Management has no dashboard or report to evaluate operational performance.
-- Recurring issues (e.g. a chronically faulty AC unit) can't be tracked historically.
-- Employees repeatedly follow up on the same request across multiple channels.
+- Lost or untracked service requests.
+- Delayed response and resolution times.
+- Lack of ownership and accountability.
+- Inconsistent request handling and approval workflows.
+- Limited visibility into request status.
+- No centralized reporting or operational analytics.
+- Absence of measurable Key Performance Indicators (KPIs).
+- Poor communication between employees, facility teams, and management.
+
+These issues affect a wide range of organizational assets and services: IT equipment, office furniture, electrical systems, air conditioning, cleaning services, security requests, and general building maintenance. As an organization grows, the limitations of manual processes become increasingly costly.
 
 ### The Solution
 
-FOP consolidates every internal service request into a single, structured workflow:
+FOP introduces a standardized digital workflow:
 
 ```
-Employee submits request → Supervisor reviews & assigns → Technician resolves → Manager monitors & reports
+Employee submits a request → System creates a unique request
+   → Supervisor reviews & assigns → Technician updates status during execution
+   → Employee receives status updates → Manager monitors progress via dashboards
+   → Request is completed and archived
 ```
 
 ### Who Is It For
 
-FOP targets organizations with **50–1,000 employees** across one or more facilities — companies for whom an enterprise-grade Computerized Maintenance Management System (CMMS) is too costly or complex, but informal tools (chat, spreadsheets, email) are no longer sufficient.
+FOP is designed for organizations that need a lightweight, easy-to-use alternative to expensive, complex enterprise facility/asset management suites. Five stakeholder roles are served: **Employee**, **Technician**, **Supervisor**, **Operations Manager**, and **System Administrator**.
 
-Five primary user groups are served: **Employees**, **Technicians**, **Supervisors**, **Operations Managers**, and **System Administrators**.
+### Product Goals
 
-### Main Objectives
+- Centralize all facility-related service requests.
+- Standardize request handling workflows.
+- Improve collaboration between employees and operations teams.
+- Enable managers to monitor operational performance.
+- Reduce request response and resolution times.
+- Increase accountability through clear request ownership.
 
-- Centralize all internal service requests into a single platform.
-- Reduce average request resolution time.
-- Provide managers with real-time operational visibility.
-- Establish clear accountability for every request from creation to closure.
-- Build a scalable foundation that can later support AI-assisted routing and mobile access.
+---
 
-> ⚠️ **Current Phase Note:** This repository currently covers the **software engineering documentation, UI/UX design, Jira planning, and frontend prototype phase** of FOP. Backend implementation, API design, and database architecture are intentionally out of scope for this phase and will be addressed in a future engineering phase.
+## 🔍 Market Research
+
+We analyzed existing facility and maintenance management solutions to identify industry best practices and essential features:
+
+| Solution | Purpose | Key Features |
+|---|---|---|
+| **ServiceNow** | Enterprise Service Management | Ticketing, Workflows, Asset Management |
+| **IBM Maximo** | Enterprise Asset Management | Asset Tracking, Maintenance, Work Orders |
+| **Jira Service Management** | IT Service Management | Ticketing, Workflows, SLA Tracking |
+| **MaintainX** | Maintenance Management | Work Orders, Asset Management, Reporting |
+
+**Key findings:** most existing solutions provide request management, work-order tracking, and asset management, but are largely designed for large enterprises — making them expensive, complex, and overkill for SMEs.
+
+**Our competitive advantages:**
+- Simple, user-friendly interface.
+- Lightweight solution tailored for SMEs.
+- Centralized platform for all facility-related requests (IT, Maintenance, Cleaning, Security, etc.).
+- Customizable workflows for different request types.
+- Real-time dashboards and operational insights.
+- AI-powered features planned as a future enhancement (request classification, priority prediction).
 
 ---
 
 ## ✨ Features
 
-### 📝 Request Creation & Tracking
-- Submit a service request with category, description, location, and priority.
-- Attach photos to a request to clarify the issue.
-- View real-time status of personal requests (Submitted, Assigned, In Progress, Completed, Blocked).
-- View a searchable history of past requests.
+### 🔐 User Authentication
+- Secure login and logout.
+- Password reset (optional for MVP).
+- Role-based authorization.
 
-### 🗂️ Assignment & Triage
-- Shared queue of all unassigned requests for Supervisors.
-- Assign a request to a specific technician.
-- Reassign or escalate a request when needed.
+### 📝 Request Management
+- Create a request with category, priority, and description.
+- Attach images to a request for better context.
+- Edit and view requests.
+- View all submitted requests with real-time status.
 
-### 🔧 Technician Task Execution
-- Personal, priority-sorted task list for each technician.
-- Update request status (In Progress, Completed, Blocked).
-- Add resolution notes when closing a request.
+### 🔁 Request Workflow
+Every request moves through a defined lifecycle:
 
-### 📊 Reporting & Dashboards
-- Organization-wide dashboards for Operations Managers.
-- Filter reports by date range and department/category.
-- Export reports for a given date range.
+```
+New → Assigned → In Progress → Resolved → Closed
+```
 
-### 👤 User & System Administration
-- Create and manage user accounts.
-- Assign roles and permissions.
-- Configure request categories to match an organization's real departments.
+- Assign a technician.
+- Change request status.
+- Add comments for updates or additional information.
+- Close a request once resolved.
 
-### 🔔 Notifications & Communication
-- In-app notifications when a request's status changes.
-- Search and filter requests by category, status, date, and location.
+### 🧰 Asset Management
+- Create, edit, delete, and view asset details.
+- Search assets by name, category, department, location, or status.
+- Tracked fields: Asset ID, Asset Name, Category, Department, Location, Status.
 
-### 🔐 Roles & Permissions
-Five distinct roles, each with scoped permissions: **Employee**, **Technician**, **Supervisor**, **Operations Manager**, **System Administrator**.
+### 🔔 Notifications
+- Assignment notifications.
+- Status change notifications.
+- Request completion notifications.
 
-### ♿ Non-Functional Highlights
-- Fully responsive across desktop, tablet, and mobile breakpoints.
-- WCAG 2.1 AA accessibility guidelines for color contrast and keyboard navigation.
-- Cross-browser support: latest versions of Chrome, Firefox, Edge, and Safari.
-- Core screens load and become interactive within 2 seconds on standard broadband.
-- Consistent design system across all screens and components.
+### 📊 Dashboard & Reporting
+- Total, open, and closed requests.
+- Requests broken down by department and category.
+- Average resolution time.
+- Operational KPI monitoring for Supervisors and Operations Managers.
 
----
+### 🛡️ Roles & Permissions
 
-## 📸 Screenshots
+| Feature | Employee | Technician | Supervisor | Manager | Admin |
+|---|:---:|:---:|:---:|:---:|:---:|
+| Create Request | ✅ | ❌ | ❌ | ❌ | ✅ |
+| View Own Requests | ✅ | ✅ | ✅ | ✅ | ✅ |
+| Assign Requests | ❌ | ❌ | ✅ | ✅ | ✅ |
+| Update Status | ❌ | ✅ | ✅ | ✅ | ✅ |
+| Manage Assets | ❌ | ❌ | ❌ | ❌ | ✅ |
+| View Dashboard | ❌ | ❌ | ✅ | ✅ | ✅ |
 
-> Screenshots will be added later. Visual mockups are currently maintained in a linked Figma design file (not included in this repository).
+### 🧱 Non-Functional Requirements
 
-<!--
-![Login](images/login.png)
-![Dashboard](images/dashboard.png)
-![Create Request](images/create-request.png)
-![Request Details](images/request-details.png)
-![Reports](images/reports.png)
--->
+| Category | Requirement |
+|---|---|
+| **Performance** | Response time must not exceed 3 seconds for normal operations. |
+| **Security** | Role-Based Access Control (RBAC); encrypted passwords. |
+| **Usability** | Simple, intuitive interface; fully responsive web application. |
+| **Reliability** | Data must be stored securely; requests should never be lost. |
 
 ---
 
 ## 🎬 Demo
 
-- **Live Demo:** TODO — not yet deployed (prototype phase, no production deployment in current scope).
+- **Live Demo:** TODO — not yet deployed.
 - **Video Demo:** TODO — not yet available.
 
----
-
-## 🏗️ Project Architecture
-
-FOP's current phase is a **frontend-only React single-page application** using **static/mock data**. There is no live backend, API, or database in this phase — all data is sourced from local mock JSON structured to mirror the shape of a future real API response, so that swapping in real API calls later requires minimal refactoring.
-
-| Layer | Status in This Phase |
-|---|---|
-| Frontend (React SPA) | ✅ In scope — fully designed and prototyped |
-| Backend / business logic | ⛔ Out of scope — planned for a future phase |
-| REST/API layer | ⛔ Out of scope — planned for a future phase |
-| Database / ERD | ⛔ Out of scope — planned for a future phase |
-| Machine learning pipeline | ⛔ Not applicable to this project |
-| Third-party integrations (ERP, email/SMS gateways) | ⛔ Out of scope for this phase |
-
-```mermaid
-graph TD
-    A[Employee] --> B[FOP Frontend - React SPA]
-    C[Technician] --> B
-    D[Supervisor] --> B
-    E[Operations Manager] --> B
-    F[System Administrator] --> B
-
-    B --> G[Mock Data Layer - Static JSON]
-    B -.future phase.-> H[Backend API]
-    H -.future phase.-> I[(Database)]
-```
-
-### Frontend Folder Structure
-
-```
-fop-frontend/
-├─ public/
-├─ src/
-│ ├─ assets/            # icons, images, illustrations
-│ ├─ components/        # reusable UI building blocks
-│ │  ├─ common/         # Button, Input, Modal, Badge, Table
-│ │  └─ layout/         # Sidebar, TopNav, PageContainer
-│ ├─ pages/             # one folder per screen
-│ │  ├─ Login/
-│ │  ├─ Dashboard/
-│ │  ├─ Requests/
-│ │  ├─ Assets/
-│ │  ├─ Reports/
-│ │  └─ Admin/
-│ ├─ routes/            # route definitions and route guards
-│ ├─ state/             # global state (contexts/stores)
-│ ├─ hooks/             # shared custom hooks
-│ ├─ styles/            # design tokens, global styles
-│ └─ mock-data/         # static JSON used by the prototype
-└─ package.json
-```
-
-### Routing
-
-| Route Group | Example Paths | Access |
-|---|---|---|
-| Public | `/login` | Unauthenticated |
-| General | `/dashboard`, `/requests`, `/requests/:id`, `/notifications`, `/profile` | Any authenticated role |
-| Supervisor | `/requests/queue` | Supervisor, Operations Manager |
-| Manager | `/reports` | Operations Manager, System Administrator |
-| Admin | `/admin/users`, `/admin/settings` | System Administrator |
-
-### State Management (High-Level)
-
-- **Session/auth state** (current user, role) held in a global context available to all routes.
-- **Request data** sourced from local mock data, mimicking the shape of a future API response.
-- **UI state** (modals, filters, toasts) kept local to the owning component to avoid unnecessary global complexity.
-
-### Responsive Breakpoints
-
-| Breakpoint | Target Devices | Layout Behavior |
-|---|---|---|
-| ≥ 1200px | Desktop | Full sidebar, multi-column dashboard, full-width data tables |
-| 768–1199px | Tablet | Collapsible sidebar, dashboard cards reflow to two columns |
-| < 768px | Mobile | Bottom navigation bar, single-column layout, tables convert to stacked cards |
+> No screenshots are included in this repository at this stage.
 
 ---
 
-## 🖥️ Core Screens
+## 🏗️ Repository Structure
 
-| Screen | Purpose |
-|---|---|
-| **Login** | Authenticate the user and route to the correct role-based landing page. |
-| **Dashboard** | Role-aware landing page summarizing what matters most to the logged-in user. |
-| **Create Request** | Let an Employee submit a new service request with category, description, location, priority, and photos. |
-| **Request Details** | Show the complete lifecycle of a single request — timeline, metadata, technician, notes, comments. |
-| **My Requests** | Personal, filterable list of an Employee's or Technician's requests/tasks. |
-| **Assets** | Reference list of facility assets (equipment, rooms, furniture) linkable to requests. |
-| **Notifications** | Centralized in-app alerts about status changes and assignments. |
-| **Reports** | Analytical dashboards for Operations Managers (KPIs, category/status charts, export). |
-| **User Management** | Account, role, and permission management for System Administrators. |
-| **Profile** | View/update personal account information and password. |
-| **Settings** | Configure system-wide preferences: categories, notification defaults, display options. |
+This repository is organized into a **documentation layer** and an **implementation layer**. The documentation set below reflects the actual planning artifacts driving development — every feature and screen should trace back to one of these documents.
+
+```
+fop-platform/
+├─ docs/
+│  ├─ Business_Requirements_Document.docx    # BRD — business problem, objectives, scope, risks
+│  ├─ Product_Requirements_Document_PRD.docx # PRD — features, workflow, roles, NFRs
+│  ├─ Business_Analysis.docx                 # Problem statement, market research, competitive analysis
+│  ├─ User_Personas.docx                     # The 5 stakeholder personas
+│  ├─ User_Stories.docx                      # 21 user stories across 7 epics
+│  └─ Acceptance_Criteria.docx                # Given/When/Then criteria per story
+│
+├─ frontend/         # TODO — client application source code
+├─ backend/          # TODO — API / server-side source code
+├─ database/         # TODO — schema, migrations, seed data
+└─ README.md
+```
+
+> ⚠️ The `frontend/`, `backend/`, and `database/` folders will contain the actual platform implementation as development progresses. This README will be updated with real folder trees, setup instructions, and architecture diagrams once that code is added.
 
 ---
 
 ## 👥 User Personas
 
-| Persona | Role | Primary Goal |
+| Persona | Primary Responsibility | Key Goals |
 |---|---|---|
-| "The Requester" | Employee | Get issues resolved quickly with minimal effort |
-| "The Resolver" | Technician | See a clear, prioritized task list without duplicate/conflicting assignments |
-| "The Coordinator" | Supervisor | Balance workload fairly; ensure no request is left unassigned |
-| "The Overseer" | Operations Manager | Understand operational health at a glance for data-informed decisions |
-| "The Gatekeeper" | System Administrator | Keep the system secure and correctly configured |
+| **Employee** | Submit and track requests | Submit requests quickly, track status, receive updates until resolved |
+| **Technician** | Resolve assigned requests | View assigned tasks, update progress, complete requests efficiently |
+| **Supervisor** | Assign and monitor requests | Assign requests quickly, balance technician workload, ensure timely completion |
+| **Operations Manager** | Monitor KPIs and operational performance | Monitor performance, improve response time, analyze trends and reports |
+| **System Administrator** | Manage the entire platform | Maintain system availability, manage users/permissions, configure settings |
+
+### Pain Points Addressed
+
+- **Employees:** requests get lost through WhatsApp/email; no visibility into progress; slow response times.
+- **Technicians:** incomplete request details; unclear priorities; poor task organization.
+- **Supervisors:** high request volume; no visibility into technician workload; delays from manual coordination.
+- **Operations Managers:** no operational insights or KPI tracking; difficult to evaluate team performance.
+- **System Administrators:** manual user management; permission conflicts; maintaining system integrity.
 
 ---
 
-## 📋 Requirements Summary
+## 📋 Business & Product Requirements
 
-### Business & Product Requirements
+### Business Requirements (BRD)
 
-- Support six request categories: IT Support, Maintenance, Cleaning, Electrical, Security, Furniture.
-- Provide distinct capabilities for five roles: Employee, Technician, Supervisor, Operations Manager, System Administrator.
-- Allow any employee to submit a request in under one minute.
-- Give supervisors a single queue to triage and assign incoming requests.
-- Give managers a dashboard summarizing request volume, status, and performance.
+| ID | Business Requirement |
+|---|---|
+| BR-01 | The system shall allow employees to submit facility service requests. |
+| BR-02 | The system shall support multiple request categories (IT, Maintenance, Cleaning, Security, etc.). |
+| BR-03 | The system shall assign requests to the appropriate technician or team. |
+| BR-04 | The system shall track the complete lifecycle of every request. |
+| BR-05 | The system shall notify users when request status changes. |
+| BR-06 | Managers shall be able to monitor all requests through dashboards. |
+| BR-07 | The system shall maintain a complete request history for auditing purposes. |
+| BR-08 | The system shall support role-based access control. |
 
-### Functional Requirements (Highlights, MoSCoW Priority)
+### Project Scope
 
-| ID | Requirement | Priority |
-|---|---|---|
-| FR-01 | Employees can create a service request with category, description, location, priority | Must |
-| FR-03 | Employees can view real-time status of their own requests | Must |
-| FR-04 | Supervisors can view all unassigned requests in a shared queue | Must |
-| FR-05 | Supervisors can assign a request to a specific technician | Must |
-| FR-07 | Technicians can view a personal task list sorted by priority | Must |
-| FR-08 | Technicians can update request status | Must |
-| FR-10 | Operations Managers can view org-wide dashboards and reports | Must |
-| FR-12 | System Administrators can manage user accounts, roles, and permissions | Must |
-| FR-13 | Users receive in-app notifications on status change | Should |
-| FR-14 | All users can search/filter requests by category, status, date, location | Should |
-| FR-11 | Operations Managers can export reports for a date range | Could |
-
-Full functional and non-functional requirements, business rules, assumptions, and constraints are documented in the [engineering documentation](#-additional-documentation).
+| In Scope | Out of Scope (current phase) |
+|---|---|
+| User Authentication | Mobile Application |
+| Role Management | ERP Integration |
+| Asset Management | IoT Integration |
+| Request Management | Preventive Maintenance Scheduling |
+| Request Assignment | AI Features *(future enhancement)* |
+| Workflow Management | |
+| Notifications | |
+| Dashboard & Reports | |
 
 ### Business Rules
 
-- A request cannot be marked **Completed** unless it has been assigned to a technician.
-- Only **Supervisors** and **Operations Managers** can reassign a request after initial assignment.
-- Every request must belong to exactly one of the six defined categories.
-- **System Administrators** are the only role permitted to deactivate a user account.
+- Every request must belong to one category.
+- Every request must have one creator.
+- A request can only be assigned to one technician at a time.
+- Only supervisors can assign requests.
+- Only technicians can mark requests as resolved.
+- Closed requests cannot be edited.
+
+### Assumptions
+
+- Users are authenticated before accessing the system.
+- Departments and user roles already exist / are predefined.
+- Assets are registered before requests are submitted.
+- Each request is assigned to one responsible team.
+
+### Constraints
+
+- Limited project timeline and development team.
+- The project will be delivered as an **MVP**.
+- Budget and infrastructure are limited to academic project resources.
 
 ---
 
-## 🧭 Agile Planning (Jira)
+## 🧭 As-Is vs. To-Be Process
 
-The backlog is structured hierarchically: **Epic → Story → Task → Sub-task**, with 6 Epics mapping directly to the documented user stories (US-01 through US-20).
+### Current Process (As-Is)
 
-| Epic | Stories | Backlog Status |
-|---|---|---|
-| Epic 1 — Request Creation & Tracking | US-01 to US-04 | Groomed, ready for sprint |
-| Epic 2 — Request Assignment & Triage | US-05 to US-08 | Groomed, ready for sprint |
-| Epic 3 — Technician Task Execution | US-09 to US-12 | Groomed, ready for sprint |
-| Epic 4 — Reporting & Dashboards | US-13 to US-15 | Groomed, in backlog |
-| Epic 5 — User & System Administration | US-16 to US-18 | Groomed, in backlog |
-| Epic 6 — Notifications & Communication | US-19 to US-20 | Groomed, in backlog |
+1. Employee notices an issue.
+2. Employee reports it through WhatsApp, Email, Phone Call, or verbally.
+3. The request is manually forwarded to the responsible department.
+4. A technician resolves the issue *if* the request is remembered and assigned.
+5. The employee receives no structured updates.
+6. No historical record or performance data is maintained.
 
-### Sprint Plan (2-week sprints)
+**Pain points:** requests can be forgotten or duplicated; no clear ownership; no visibility into status; difficult to measure response times; no centralized history.
 
-| Sprint | Focus | Key Deliverables |
-|---|---|---|
-| Sprint 1 | Foundations & Design System | Design tokens, component library skeleton, Login & Dashboard shells |
-| Sprint 2 | Epic 1 — Request Creation & Tracking | Create Request flow, My Requests list, request detail view |
-| Sprint 3 | Epic 2 — Assignment & Triage | Supervisor queue, assignment modal, reassignment flow |
-| Sprint 4 | Epic 3 — Technician Task Execution | Task list, status update controls, resolution notes |
-| Sprint 5 | Epic 4 & 5 — Reporting and Administration | Manager dashboard, reports view, user management screen |
-| Sprint 6 | Epic 6, polish & hardening | Notifications, search/filter, responsive & accessibility pass |
+### Proposed Process (To-Be)
 
-### Workflow
-
-```
-Backlog → To Do → In Progress → Review → Testing → Done
-```
-
-An issue can only move to **Done** after passing **Testing**. Defects found in Testing move the issue back to **In Progress** rather than creating a duplicate ticket, preserving history.
+1. Employee submits a request through the system.
+2. The system creates a unique request.
+3. Supervisor reviews and assigns the request.
+4. Technician updates the request status during execution.
+5. Employee receives status updates.
+6. Manager monitors progress through dashboards.
+7. Request is completed and archived.
 
 ---
 
-## 🔀 Contributing & Git Workflow
+## 📖 User Stories
 
-### Branching Model
+User stories are grouped into **7 epics**, totaling **21 stories**, tracked from `US-001` to `US-021`.
 
-| Branch | Purpose |
+| Epic | # of Stories |
 |---|---|
-| `main` | Always reflects the latest stable, reviewed, tested build. Protected — no direct commits. |
-| `develop` | Integration branch where completed feature branches are merged before a release cut. |
-| `feature/*` | One branch per Jira story/task, e.g. `feature/US-06-assign-request`. |
-| `fix/*` | Bug fix branches, e.g. `fix/US-10-status-update-crash`. |
+| 1 — Authentication | 3 |
+| 2 — Request Management | 4 |
+| 3 — Request Assignment | 2 |
+| 4 — Request Processing | 4 |
+| 5 — Asset Management | 3 |
+| 6 — Dashboard & Reporting | 3 |
+| 7 — Administration | 2 |
+| **Total** | **21** |
 
-```
-feature/US-06 → Pull Request → Code Review → develop → main (release)
-```
+<details>
+<summary><strong>Epic 1 — Authentication</strong></summary>
 
-### Commit Convention
-
-Commits follow [Conventional Commits](https://www.conventionalcommits.org/): `<type>(<scope>): <description>`
-
-| Type | Usage | Example |
-|---|---|---|
-| `feat` | New feature or screen | `feat(requests): add create-request form` |
-| `fix` | Bug fix | `fix(dashboard): correct status count on load` |
-| `style` | Styling/UI-only change | `style(sidebar): adjust spacing on tablet breakpoint` |
-| `docs` | Documentation update | `docs(jira): update sprint 3 backlog notes` |
-| `refactor` | Code change with no behavior change | `refactor(components): extract StatusBadge component` |
-
-### Pull Requests
-
-- All changes are merged via pull request into `develop` — direct pushes are disabled.
-- Each PR links the related Jira story ID and includes a summary plus screenshots for UI changes.
-- At least one team member must review and approve before merge.
-- Automated checks (linting, build) must pass before merge is enabled.
-
-### Merge Strategy & Versioning
-
-- **Squash merging** is used for `feature/*` and `fix/*` branches into `develop`.
-- `develop` is merged into `main` via a regular merge commit at each release milestone.
-- The project follows **Semantic Versioning** (`MAJOR.MINOR.PATCH`). During the prototype phase, the **MINOR** version increments at the end of each sprint (e.g. `0.1.0 → 0.2.0`), reserving `1.0.0` for the first release covering the complete Must-priority scope.
-
----
-
-## 🧪 Testing Strategy
-
-Because this phase delivers a UI/frontend prototype without a live backend, testing focuses on **interface correctness, navigation integrity, and usability** rather than backend or data-layer testing.
-
-| Area | What Is Verified |
+| ID | User Story |
 |---|---|
-| UI Testing | Every screen renders all components with correct states (default, loading, empty, error). |
-| Navigation Testing | Every link, button, and route guard sends the user to the correct destination for their role. |
-| Form Validation | Required fields, format checks, and error messages behave as specified. |
-| Responsive Testing | Layouts adapt correctly at desktop, tablet, and mobile breakpoints. |
-| Usability Testing | Representative users from each persona can complete their core task without assistance. |
-| Browser Compatibility | Verified on the latest versions of Chrome, Firefox, Edge, and Safari. |
+| US-001 | As an Employee, I want to log in securely so that I can access the platform. |
+| US-002 | As a Technician, I want to log in securely so that I can manage my assigned requests. |
+| US-003 | As an Administrator, I want to manage user accounts and roles so that only authorized users can access the system. |
 
-### Bug Reporting Process
+</details>
 
-```
-Bug found in Testing → Logged as Jira issue → Linked to original story → Fixed on fix/* branch → Re-tested & closed
-```
+<details>
+<summary><strong>Epic 2 — Request Management</strong></summary>
 
-Every defect is logged with steps to reproduce, expected vs. actual behavior, affected browser/breakpoint, and a screenshot, and triaged by severity (Blocker, Major, Minor, Cosmetic).
+| ID | User Story |
+|---|---|
+| US-004 | As an Employee, I want to create a service request so that my issue can be resolved. |
+| US-005 | As an Employee, I want to attach images to my request so that technicians can better understand the issue. |
+| US-006 | As an Employee, I want to view my submitted requests so that I can track their progress. |
+| US-007 | As an Employee, I want to receive notifications when my request status changes so that I stay informed. |
+
+</details>
+
+<details>
+<summary><strong>Epic 3 — Request Assignment</strong></summary>
+
+| ID | User Story |
+|---|---|
+| US-008 | As a Supervisor, I want to assign requests to technicians so that work is distributed efficiently. |
+| US-009 | As a Supervisor, I want to prioritize requests so that urgent issues are handled first. |
+
+</details>
+
+<details>
+<summary><strong>Epic 4 — Request Processing</strong></summary>
+
+| ID | User Story |
+|---|---|
+| US-010 | As a Technician, I want to view my assigned requests so that I know what tasks to complete. |
+| US-011 | As a Technician, I want to update the request status so that employees can monitor progress. |
+| US-012 | As a Technician, I want to add comments to a request so that I can provide updates or additional information. |
+| US-013 | As a Technician, I want to mark a request as resolved so that completed work is recorded. |
+
+</details>
+
+<details>
+<summary><strong>Epic 5 — Asset Management</strong></summary>
+
+| ID | User Story |
+|---|---|
+| US-014 | As an Administrator, I want to add new assets so that all company assets are recorded. |
+| US-015 | As an Administrator, I want to update asset information so that asset records remain accurate. |
+| US-016 | As an Administrator, I want to search for assets so that I can quickly find asset information. |
+
+</details>
+
+<details>
+<summary><strong>Epic 6 — Dashboard & Reporting</strong></summary>
+
+| ID | User Story |
+|---|---|
+| US-017 | As a Supervisor, I want to monitor all requests through a dashboard so that I can track operational performance. |
+| US-018 | As an Operations Manager, I want to view KPIs and reports so that I can make informed decisions. |
+| US-019 | As an Operations Manager, I want to analyze request trends by category and department so that I can identify recurring issues. |
+
+</details>
+
+<details>
+<summary><strong>Epic 7 — Administration</strong></summary>
+
+| ID | User Story |
+|---|---|
+| US-020 | As an Administrator, I want to manage users and roles so that permissions are controlled securely. |
+| US-021 | As an Administrator, I want to configure system settings so that the platform meets organizational needs. |
+
+</details>
 
 ---
 
-## 🚀 Getting Started
+## ✅ Acceptance Criteria
 
-> ⚠️ TODO — Installation, environment setup, and run instructions are not included in the source documentation. Once the frontend codebase is added to this repository, this section should include:
-> - Prerequisites (Node.js version, package manager)
-> - Installation steps (`git clone`, `npm install`)
-> - Running the development server
-> - Available scripts (build, test, lint)
+Acceptance criteria are written in **Given/When/Then** format and mapped to their corresponding user story.
+
+| AC ID | Story | Given | When | Then |
+|---|---|---|---|---|
+| AC-001 | US-001 — User Login | The user has a valid account | They enter a valid email and password | The system grants access and redirects them to their dashboard |
+| AC-002 | US-001 — User Login | The user enters invalid credentials | They click Login | The system displays an error message and denies access |
+| AC-003 | US-004 — Create Request | The employee is logged in | They complete all required fields and submit the request | The system creates a new request with a unique ID |
+| AC-004 | US-004 — Create Request | A required field is missing | The employee submits the form | The system displays validation errors and prevents submission |
+| AC-005 | US-006 — View My Requests | The employee has submitted requests | They open "My Requests" | The system displays all requests with their current status |
+| AC-006 | US-007 — Receive Notifications | A request status changes | The update is saved | The employee receives a notification |
+| AC-007 | US-008 — Assign Request | A supervisor opens an unassigned request | They assign it to a technician | The request status changes to Assigned and the technician is notified |
+| AC-008 | US-010 — View Assigned Requests | Requests are assigned to a technician | The technician opens the dashboard | Only their assigned requests are displayed |
+| AC-009 | US-011 — Update Request Status | A technician is assigned to a request | They update the status | The new status is saved and visible to all authorized users |
+| AC-010 | US-013 — Resolve Request | All required work is completed | The technician marks the request as Resolved | The system records the completion date and updates the request status |
+| AC-011 | US-014 — Add Asset | The administrator enters valid asset information | They save the asset | The asset is added successfully to the system |
+| AC-012 | US-017 — View Dashboard | The supervisor accesses the dashboard | Dashboard data is loaded | The system displays key operational metrics: total, open, completed requests, and average resolution time |
+| AC-013 | US-020 — Manage Users | The administrator creates a new user | Valid user information is submitted | The system creates the account and assigns the selected role |
 
 ---
 
 ## ⚠️ Risks & Mitigations
 
-| Risk | Mitigation |
-|---|---|
-| Limited team hours per week may compress the UI design or testing phases. | Prioritize Must-priority stories first; defer Could-priority stories to future iterations. |
-| Design inconsistency across screens built by different contributors. | Enforce a shared component library and design tokens before page-level work begins. |
-| Scope creep toward backend implementation before UI sign-off. | Keep the phase's scope boundary visible in every sprint review. |
-| Reduced test coverage across all browser/breakpoint combinations due to time constraints. | Prioritize the testing checklist on Must-priority flows first. |
+| Risk | Impact | Mitigation |
+|---|---|---|
+| Changing requirements | High | Freeze requirements before development |
+| Limited user feedback | Medium | Conduct interviews and collect feedback early |
+| Time limitations | High | Prioritize MVP features |
+| Technical integration challenges | Medium | Use a modular architecture |
+
+---
+
+## 📈 Success Metrics
+
+The project will be considered successful if:
+
+- 100% of requests are managed through the platform.
+- Employees can track request status in real time.
+- Managers can monitor operational KPIs through dashboards.
+- Request assignment and completion are fully traceable.
+- The system successfully demonstrates an end-to-end operational workflow.
+- Employees can submit and track requests; supervisors can assign efficiently; technicians can update status; managers can monitor operations — with the complete request lifecycle traceable from creation to closure.
 
 ---
 
 ## 🔭 Roadmap / Future Enhancements
 
-**Near-Term**
-- 📱 **Mobile Application** — companion app for technicians to update requests from the field.
-- 📧 **Email Notifications** — extend in-app alerts to email for users not actively logged in.
-
-**Longer-Term**
-- 🤖 **AI Features** — smart categorization of incoming requests and suggested technician assignment based on historical resolution data.
-- 🔗 **ERP Integration** — connect FOP to existing enterprise resource planning systems for asset and budget data.
-- 📈 **Analytics Improvements** — predictive maintenance insights derived from recurring request patterns.
-- 🗄️ **Backend, API, and Database Layer** — the next engineering phase will build the backend services, database, and integrations required to move FOP from prototype to production.
+- 🤖 **AI-powered request classification** and priority prediction.
+- 📱 **Mobile application.**
+- 🛠️ **Preventive maintenance scheduling.**
+- 📧 **Email integration.**
+- 🔗 **ERP integration.**
+- 🌐 **IoT integration.**
 
 ---
 
-## 📊 Competitive Positioning
+## 🚀 Getting Started
 
-| Category | Examples | Limitation for SMEs |
-|---|---|---|
-| Enterprise CMMS / Facility Suites | Large-scale CMMS platforms | High licensing cost, long implementation cycles, built for large enterprises |
-| General-purpose helpdesk tools | IT-focused ticketing systems | Optimized for IT tickets only; poor fit for cross-department requests |
-| Manual tools | WhatsApp, Email, Excel | No workflow enforcement, no reporting, no accountability, high risk of lost requests |
-
-**FOP's advantages:** purpose-built for multi-department facility operations, lightweight and SME-priced, minimal-training role-based workflow, and a clear growth path toward mobile and AI-assisted routing.
+> ⚠️ TODO — Installation, environment setup, and run instructions will be added once the `frontend/`, `backend/`, and `database/` implementation folders are populated. This section should eventually include:
+> - Prerequisites (runtime versions, package manager)
+> - Installation steps (`git clone`, dependency install)
+> - Running the application locally
+> - Available scripts (build, test, lint)
 
 ---
 
-## 📚 Additional Documentation
+## 🤝 Stakeholders
 
-The full internal engineering documentation (business analysis, complete requirements, acceptance criteria, and detailed UI specifications) is maintained separately as:
+| Stakeholder | Responsibility |
+|---|---|
+| Employee | Submit and track service requests |
+| Supervisor | Review and assign requests |
+| Technician | Resolve assigned requests and update progress |
+| Operations Manager | Monitor operations and review reports |
+| System Administrator | Manage users, roles, and system settings |
 
-> **Facility Operations Platform — Software Engineering Documentation, v1.0** *(Internal — Confidential)*
+---
 
-TODO: Link or embed this document (e.g. in a `/docs` folder) once the repository is populated with source code.
+## 📚 Documentation
+
+- **Business Requirements Document (BRD)** — business problem, objectives, scope, risks, success metrics.
+- **Product Requirements Document (PRD)** — product vision, features, workflow, roles & permissions, NFRs.
+- **Business Analysis** — problem statement, market research, competitive analysis.
+- **User Personas** — the 5 stakeholder personas and their goals/pain points.
+- **User Stories** — 21 stories across 7 epics.
+- **Acceptance Criteria** — Given/When/Then criteria for core stories.
 
 ---
 
@@ -418,4 +458,4 @@ TODO — specify a license (e.g. MIT, Apache 2.0) for this project.
 
 ## 🙌 Acknowledgments
 
-Developed by the Software Engineering Team as part of a graduation project, structured for direct handoff into Jira, GitHub, and a production engineering phase.
+Developed as an academic/graduation project, structured to move cleanly from documentation to a working MVP implementation.
